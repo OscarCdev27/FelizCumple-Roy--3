@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz cumpleaños Hermanita 💕 </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Feliz cumpleaños Hermanita 💕 </h1>
+        <p>Buenos días hermanita linda, te deseo enormes felicidades en tu gran super cumpleaños, no conversamos mucho ni estamos muy pendiente del otro pero te quiero muchote y siempre te tengo presente en mi día, eres una niña muy especial e increible, te mereces lo mejor del multiverso y espero poderte dar algo de lo que tanto te mereces, debes cuidarte mucho y no dejar que nadie te haga sentir mal no importa si es tu familia o algún profesor en tu escuela, mereces respeto, eres fantastica y no sabes lo feliz que estoy de lo grande que estás cada día, te mando un besote y un abrazo de aquí al infinito y más allá. Feliz cumpleaños hermanita 💕</p>
+
+        <p><strong>BUENO MUCHO CARIÑO POR HOY, TOMA ESTA SUPER FOTO QUE HICE CON LA IA PARA TI :D</strong></p>
+
+        <img src="./assets/src/Flores.png" alt="Kdrama" width="500px" height="500px">
+
+        <div class="soundtrack-controls">
+            <label for="track-select"><strong>Ambientar con música:</strong></label>
+            <select id="track-select">
+                <option value="none">Ninguno (silencio)</option>
+                <option value="love">Loveable — A Love So Beautiful</option>
+                <option value="true">True Beauty</option>
+            </select>
+            <button id="play-btn">Play</button>
+        </div>
+
+        <audio id="bg-audio" loop preload="none"></audio>
+    </div>
+</body>
+<script>
+    (function(){
+        const tracks = {
+            love: 'assets/audio/Loveable  A Love So Beautiful.mp3',
+            true: 'assets/audio/True Beauty.mp3'
+        };
+
+        const select = document.getElementById('track-select');
+        const audio = document.getElementById('bg-audio');
+        const playBtn = document.getElementById('play-btn');
+
+        function updatePlayButton(){
+            playBtn.textContent = audio.paused ? 'Play' : 'Pause';
+        }
+
+        select.addEventListener('change', () => {
+            const val = select.value;
+            if(val === 'none'){
+                audio.pause();
+                audio.removeAttribute('src');
+                audio.load();
+                playBtn.textContent = 'Play';
+                return;
+            }
+            const path = tracks[val];
+            if(path){
+                audio.src = encodeURI(path);
+                audio.load();
+                audio.play().then(updatePlayButton).catch(updatePlayButton);
+            }
+        });
+
+        playBtn.addEventListener('click', () => {
+            if(!audio.src){
+                // If no track selected, select the first available
+                if(select.value === 'none') select.value = 'love';
+                const evt = new Event('change');
+                select.dispatchEvent(evt);
+                return;
+            }
+            if(audio.paused) audio.play(); else audio.pause();
+            setTimeout(updatePlayButton, 50);
+        });
+
+        audio.addEventListener('play', updatePlayButton);
+        audio.addEventListener('pause', updatePlayButton);
+    })();
+</script>
+</html>
